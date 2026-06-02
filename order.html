@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Order - Print Craft</title>
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Print Craft</h1>
+    <nav>
+      <a href="login.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="order.html">Order</a>
+      <a href="kontakrevisi.html">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="order">
+    <h2>Form Pemesanan</h2>
+    <form id="orderForm" onsubmit="simpanPesanan(event)">
+      <input type="text" id="nama" placeholder="Nama Lengkap" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="tel" id="telepon" placeholder="Nomor Telepon" required>
+
+      <select id="layanan" required>
+        <option value="">Pilih Layanan</option>
+        <option value="Fotocopy">📄 Fotocopy Dokumen</option>
+        <option value="Cetak">🖨️ Cetak Warna / Hitam Putih</option>
+        <option value="Brosur">🎨 Desain & Cetak Brosur</option>
+        <option value="Spanduk">📌 Cetak Spanduk & Banner</option>
+        <option value="Jilid">📚 Jilid Buku & Laporan</option>
+      </select>
+
+      <input type="number" id="jumlah" placeholder="Jumlah Order" min="1" required>
+
+      <select id="ukuran" required>
+        <option value="">Pilih Ukuran Kertas</option>
+        <option value="A4">A4</option>
+        <option value="A3">A3</option>
+        <option value="F4">F4</option>
+        <option value="Custom">Custom</option>
+      </select>
+
+      <select id="warna" required>
+        <option value="">Pilih Mode Cetak</option>
+        <option value="Hitam Putih">Hitam Putih</option>
+        <option value="Full Color">Full Color</option>
+      </select>
+
+      <select id="finishing" required>
+        <option value="">Pilih Finishing</option>
+        <option value="Jilid">Jilid</option>
+        <option value="Laminasi">Laminasi</option>
+        <option value="Spiral">Spiral</option>
+        <option value="Tanpa Finishing">Tanpa Finishing</option>
+      </select>
+
+      <textarea id="deskripsi" placeholder="Keterangan detail pesanan" rows="4"></textarea>
+
+      <button type="submit" class="btn">Kirim Pesanan</button>
+    </form>
+  </section>
+
+  <script>
+    function simpanPesanan(e){
+      e.preventDefault();
+      localStorage.setItem("orderNama", document.getElementById("nama").value);
+      localStorage.setItem("orderEmail", document.getElementById("email").value);
+      localStorage.setItem("orderTelepon", document.getElementById("telepon").value);
+      localStorage.setItem("orderLayanan", document.getElementById("layanan").value);
+      localStorage.setItem("orderJumlah", document.getElementById("jumlah").value);
+      localStorage.setItem("orderUkuran", document.getElementById("ukuran").value);
+      localStorage.setItem("orderWarna", document.getElementById("warna").value);
+      localStorage.setItem("orderFinishing", document.getElementById("finishing").value);
+      localStorage.setItem("orderDeskripsi", document.getElementById("deskripsi").value);
+
+      window.location.href = "kontak.html";
+    }
+  </script>
+</body>
+</html>

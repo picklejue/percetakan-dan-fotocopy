@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kontak - Print Craft</title>
+  <link rel="stylesheet" href="kontakrevisi.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Print Craft</h1>
+    <nav>
+      <a href="login.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="order.html">Order</a>
+      <a href="kontakrevisi.html">Kontak</a>
+    </nav>
+  </header>
+
+<section class="resi">
+  <h2>📄 Resi Digital Pesanan</h2>
+  <table class="resi-table">
+    <tr>
+      <td><strong>Nama</strong></td>
+      <td>:</td>
+      <td><span id="resi-nama"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Email</strong></td>
+      <td>:</td>
+      <td><span id="resi-email"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Telepon</strong></td>
+      <td>:</td>
+      <td><span id="resi-telepon"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Layanan</strong></td>
+      <td>:</td>
+      <td><span id="resi-layanan"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Jumlah</strong></td>
+      <td>:</td>
+      <td><span id="resi-jumlah"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Ukuran Kertas</strong></td>
+      <td>:</td>
+      <td><span id="resi-ukuran"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Mode Cetak</strong></td>
+      <td>:</td>
+      <td><span id="resi-warna"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Finishing</strong></td>
+      <td>:</td>
+      <td><span id="resi-finishing"></span></td>
+    </tr>
+    <tr>
+      <td><strong>Keterangan</strong></td>
+      <td>:</td>
+      <td><span id="resi-deskripsi"></span></td>
+    </tr>
+  </table>
+</section>
+
+
+<section class="kontak">
+  <h2>📞 Hubungi Kami</h2>
+  <p>Jika ada pertanyaan atau ingin konsultasi desain, silakan hubungi kami melalui:</p>
+  <ul>
+    <li><strong>Email:</strong> printcraft.id@gmail.com</li>
+    <li><strong>Telepon/WhatsApp:</strong> +62 812-3456-7890</li>
+    <li><strong>Alamat:</strong>  Jl. HR. Soebrantas, Simpang Baru, Kota Pekanbaru, Provinsi Riau</li>
+  </ul>
+</section>
+
+<section class="penutup">
+  <h2>✨ Terima Kasih</h2>
+  <p>Terima kasih telah mempercayakan kebutuhan cetak Anda kepada <strong>Print Craft</strong>. 
+     Kami berkomitmen menghadirkan hasil terbaik dengan kualitas tinggi dan pelayanan ramah.</p>
+  <p>Sampai jumpa di pesanan berikutnya!</p>
+</section>
+
+
+  <footer>
+    <p>&copy; 2026 Print Craft — Berkarya dengan Kualitas</p>
+  </footer>
+
+  <script>
+    document.getElementById("resi-nama").innerText = localStorage.getItem("orderNama") || "-";
+    document.getElementById("resi-email").innerText = localStorage.getItem("orderEmail") || "-";
+    document.getElementById("resi-telepon").innerText = localStorage.getItem("orderTelepon") || "-";
+    document.getElementById("resi-layanan").innerText = localStorage.getItem("orderLayanan") || "-";
+    document.getElementById("resi-jumlah").innerText = localStorage.getItem("orderJumlah") || "-";
+    document.getElementById("resi-ukuran").innerText = localStorage.getItem("orderUkuran") || "-";
+    document.getElementById("resi-warna").innerText = localStorage.getItem("orderWarna") || "-";
+    document.getElementById("resi-finishing").innerText = localStorage.getItem("orderFinishing") || "-";
+    document.getElementById("resi-deskripsi").innerText = localStorage.getItem("orderDeskripsi") || "-";
+  </script>
+</body>
+</html>

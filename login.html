@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Print Craft</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="left">
+    <img src="logo1.png" alt="Logo Print Craft" width="600px" height="390px">
+  </div>
+
+  <div class="right">
+    <div class="login-box">
+      <h2 style="font-family: 'Times New Roman', Times, serif;">Login</h2>
+      <p>Masuk dengan akun yang sudah terdaftar.</p>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <input type="password" id="password" placeholder="Enter your password" required>
+      <button onclick="login()">Login</button>
+      <a href="#">Forgot Password?</a>
+      <a href="daftar.html">Not a member? Sign up</a>
+      <div class="output" id="output"></div>
+    </div>
+  </div>
+
+<div class="floating-text">
+    Anda belum login, silahkan login terlebih dahulu
+</div>
+
+  <script>
+    function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const output = document.getElementById("output");
+
+      // Ambil data dari localStorage (disimpan saat daftar)
+      const savedEmail = localStorage.getItem("userEmail");
+      const savedPassword = localStorage.getItem("userPassword");
+
+      if (email === savedEmail && password === savedPassword) {
+        output.style.color = "green";
+        output.innerHTML = "✅ Login berhasil!";
+        setTimeout(() => {
+          window.location.href = "katalog.html"; // pindah ke katalog
+        }, 1500);
+      } else {
+        output.style.color = "red";
+        output.innerHTML = "❌ Login gagal! Email atau password salah.";
+      }
+    }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Access Elite - Sign Up</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="left">
+    <img src="logo1.png" width="600px" height="390px">
+  </div>
+
+  <div class="right">
+    <div class="login-box">
+      <h2>Sign Up</h2>
+      <p>Create your account here.</p>
+      <input type="text" id="fullname" placeholder="Enter your full name">
+      <input type="email" id="newemail" placeholder="Enter your email">
+      <input type="password" id="newpassword" placeholder="Enter your password">
+      <button onclick="signup()">SIGN UP</button>
+      <a href="login.html">Already a member? Sign in</a>
+      <div class="output" id="output"></div>
+    </div>
+  </div>
+
+  <script>
+    function signup() {
+      const name = document.getElementById("fullname").value;
+      const email = document.getElementById("newemail").value;
+      const password = document.getElementById("newpassword").value;
+      const output = document.getElementById("output");
+
+      if (name === "" || email === "" || password === "") {
+        output.style.color = "red";
+        output.innerHTML = "❌ Data tidak lengkap!";
+      } else {
+        // Simpan data ke localStorage
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("userPassword", password);
+
+        output.style.color = "green";
+        output.innerHTML = "✅ Registrasi berhasil! Silakan login.";
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 2000);
+      }
+    }
+  </script>
+</body>
+</html>
